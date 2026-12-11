@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08070b">
+<meta name="description" content="ASCENDANTS — A creative universe to connect, create and collaborate.">
+<title>❍ ΔSCΞNDΔNTS™ | Beyond Creation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#08070b;
+  --gold:#d6b36a;
+  --light:#f5dfaa;
+  --muted:#a49a8b;
+  --panel:#121017;
+  --line:rgba(214,179,106,.19);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:#f6f1e9;
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.stars{
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:
+  radial-gradient(1px 1px at 10% 20%,#f7dfa8 99%,transparent),
+  radial-gradient(1px 1px at 80% 30%,#fff 99%,transparent),
+  radial-gradient(2px 2px at 45% 75%,#c99c50 99%,transparent),
+  radial-gradient(1px 1px at 90% 85%,#fff 99%,transparent),
+  radial-gradient(1px 1px at 25% 90%,#d6b36a 99%,transparent);
+  background-size:190px 190px,250px 250px,300px 300px,170px 170px,220px 220px;
+  opacity:.45;
+}
+.glow{
+  position:absolute;top:80px;left:50%;transform:translateX(-50%);
+  width:75vw;height:500px;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(154,105,42,.16),transparent 68%);
+}
+nav{
+  height:76px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 7%;border-bottom:1px solid var(--line);
+  background:rgba(8,7,11,.82);backdrop-filter:blur(16px);
+  position:sticky;top:0;z-index:20;
+}
+.brand{font-family:Cinzel,serif;color:var(--light);font-size:19px;letter-spacing:2px}
+.brand span{color:var(--gold)}
+.navlinks{display:flex;align-items:center;gap:28px}
+.navlinks a{font-size:12px;color:#c9c0b2;transition:.2s}
+.navlinks a:hover{color:var(--light)}
+.navbutton,.goldbtn{
+  background:linear-gradient(120deg,#a77c37,#f2d89b,#bd9148);
+  color:#120d08!important;border:0;padding:12px 22px;
+  font-weight:800;font-size:11px;letter-spacing:1px;
+  border-radius:3px;display:inline-block;
+}
+.menu{display:none;background:none;border:0;color:var(--gold);font-size:25px}
+.hero{
+  min-height:690px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:100px 20px 90px;position:relative;
+}
+.eyebrow{
+  color:var(--gold);font-size:10px;letter-spacing:5px;
+  text-transform:uppercase;margin-bottom:28px;
+}
+.hero h1{
+  font-family:Cinzel,serif;font-weight:500;
+  font-size:clamp(42px,8vw,91px);line-height:1.15;
+  letter-spacing:3px;
+  background:linear-gradient(110deg,#94703b,#f8e7b8,#c49b53);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 55px rgba(214,179,106,.12);
+}
+.hero h2{
+  font-size:clamp(11px,2vw,15px);letter-spacing:8px;
+  font-weight:400;color:#e6d4ad;margin-top:20px;
+}
+.hero p{
+  max-width:570px;color:var(--muted);font-size:14px;
+  line-height:2;margin:28px auto 34px;
+}
+.actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.outlinebtn{
+  border:1px solid var(--line);padding:12px 22px;
+  font-size:11px;letter-spacing:1px;color:var(--light);
+  border-radius:3px;background:rgba(255,255,255,.02);
+}
+.outlinebtn:hover{background:rgba(214,179,106,.1)}
+.hero-mark{
+  margin-top:65px;font-family:Cinzel,serif;
+  font-size:11px;letter-spacing:5px;color:#75674e;
+}
+section{padding:90px 8%}
+.section-label{
+  font-size:10px;letter-spacing:4px;color:var(--gold);
+  text-transform:uppercase;margin-bottom:15px;
+}
+.section-title{
+  font-family:Cinzel,serif;font-size:clamp(27px,4vw,43px);
+  font-weight:500;color:var(--light);margin-bottom:17px;
+}
+.section-desc{font-size:13px;line-height:2;color:var(--muted);max-width:570px}
+.about{text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about .section-desc{margin:auto}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  max-width:650px;margin:48px auto 0;gap:20px;
+}
+.stat strong{display:block;font-family:Cinzel,serif;font-size:28px;color:var(--gold)}
+.stat span{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px;
+}
+.card{
+  background:linear-gradient(145deg,#17131a,#0d0b10);
+  border:1px solid var(--line);padding:28px 23px;
+  min-height:190px;transition:.3s;
+}
+.card:hover{transform:translateY(-5px);border-color:#b18a4c}
+.card .symbol{font-size:26px;color:var(--gold);margin-bottom:22px}
+.card h3{font-family:Cinzel,serif;color:#f1dfb8;font-size:17px;margin-bottom:12px}
+.card p{font-size:12px;color:var(--muted);line-height:1.9}
+.gallery{background:linear-gradient(180deg,transparent,rgba(111,77,34,.07),transparent)}
+.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.creation{
+  min-height:210px;display:flex;align-items:end;padding:20px;
+  background:
+  radial-gradient(circle at 70% 30%,rgba(205,157,83,.23),transparent 35%),
+  linear-gradient(145deg,#28202b,#100d14);
+  border:1px solid var(--line);
+}
+.creation:nth-child(2){background:radial-gradient(circle at 30% 30%,#57402c,transparent 45%),#17121a}
+.creation:nth-child(3){background:radial-gradient(circle at 80% 25%,#41344b,transparent 45%),#11101a}
+.creation h3{font-family:Cinzel,serif;color:#f0d8a5;font-size:18px}
+.creation small{display:block;color:#b9aa91;font-size:10px;margin-top:8px;letter-spacing:2px}
+.join{text-align:center;border-top:1px solid var(--line)}
+.join .section-desc{margin:0 auto 30px}
+footer{
+  padding:30px 7%;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+  color:#81786d;font-size:10px;letter-spacing:1px;
+}
+footer strong{color:var(--gold);font-family:Cinzel,serif}
+@media(max-width:700px){
+ nav{height:66px;padding:0 5%}
+ .brand{font-size:15px}
+ .menu{display:block}
+ .navlinks{
+  display:none;position:absolute;top:66px;left:0;right:0;
+  background:#100d13;padding:25px;flex-direction:column;
+  border-bottom:1px solid var(--line);gap:23px;
+ }
+ .navlinks.open{display:flex}
+ .hero{min-height:620px;padding-top:90px}
+ .hero h2{letter-spacing:4px}
+ section{padding:70px 6%}
+ .cards{grid-template-columns:1fr}
+ .stats{gap:8px}
+ .stat strong{font-size:23px}
+ .stat span{font-size:8px;letter-spacing:1px}
+ .gallery-head{align-items:start;flex-direction:column}
+ .creation{min-height:170px}
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="glow"></div>
+
+<nav>
+  <a href="#" class="brand">❍ <span>ΔSCΞNDΔNTS</span>™</a>
+  <button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  <div class="navlinks" id="navlinks">
+    <a href="#home" onclick="closeMenu()">HOME</a>
+    <a href="#about" onclick="closeMenu()">ABOUT</a>
+    <a href="#people" onclick="closeMenu()">PEOPLE</a>
+    <a href="#creations" onclick="closeMenu()">CREATIONS</a>
+    <a href="#join" onclick="closeMenu()">CONTACT</a>
+    <a href="#join" class="navbutton" onclick="closeMenu()">JOIN US</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">A universe beyond imagination</div>
+  <h1>❍ ΔSCΞNDΔNTS™</h1>
+  <h2>CREATE · CONNECT · ASCEND</h2>
+  <p>
+    More than a community. A universe of creators, artists and
+    visionaries building extraordinary things together.
+    Discover creations, share ideas and become part of our journey.
+  </p>
+  <div class="actions">
+    <a href="#creations" class="goldbtn">EXPLORE CREATIONS ↗</a>
+    <a href="#join" class="outlinebtn">JOIN THE COMMUNITY</a>
+  </div>
+  <div class="hero-mark">EST. BY CREATIVITY · UNITED BY VISION</div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-label">WHO WE ARE</div>
+  <h2 class="section-title">A Creative Universe</h2>
+  <p class="section-desc">
+    Ascendants brings together imagination, technology and human
+    creativity. From digital artwork and video editing to AI
+    experiments and collaborative projects, every creation has a story.
+  </p>
+  <div class="stats">
+    <div class="stat"><strong>∞</strong><span>IMAGINATION</span></div>
+    <div class="stat"><strong>01</strong><span>COMMUNITY</span></div>
+    <div class="stat"><strong>∞</strong><span>POSSIBILITIES</span></div>
+  </div>
+</section>
+
+<section id="people">
+  <div class="section-label">THE COMMUNITY</div>
+  <h2 class="section-title">People Behind The Vision</h2>
+  <p class="section-desc">
+    A place for creators, collaborators and people who believe in
+    making something extraordinary.
+  </p>
+  <div class="cards">
+    <article class="card">
+      <div class="symbol">✧</div>
+      <h3>Super Admin</h3>
+      <p>The founder and ultimate guardian of the Ascendants universe.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">◈</div>
+      <h3>Moderators & Admins</h3>
+      <p>The trusted team helping manage, guide and grow the community.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">◇</div>
+      <h3>Members</h3>
+      <p>Every member brings a different talent, personality and vision.</p>
+    </article>
+  </div>
+</section>
+
+<section class="gallery" id="creations">
+  <div class="gallery-head">
+    <div>
+      <div class="section-label">OUR WORK</div>
+      <h2 class="section-title">Selected Creations</h2>
+      <p class="section-desc">A growing collection of imagination turned into reality.</p>
+    </div>
+    <a href="#join" class="outlinebtn">VIEW ALL PROJECTS ↗</a>
+  </div>
+  <div class="cards">
+    <article class="creation">
+      <div><h3>Digital Art & AI</h3><small>ARTWORK · DESIGN</small></div>
+    </article>
+    <article class="creation">
+      <div><h3>Video & Motion</h3><small>EDITING · FILM</small></div>
+    </article>
+    <article class="creation">
+      <div><h3>Creative Projects</h3><small>COLLABORATION · IDEAS</small></div>
+    </article>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="section-label">YOUR JOURNEY STARTS HERE</div>
+  <h2 class="section-title">Become An Ascendant</h2>
+  <p class="section-desc">
+    Have an idea? Want to collaborate? Or simply want to explore
+    our creative universe? There's a place for you here.
+  </p>
+  <div class="actions">
+    <a class="goldbtn" href="mailto:YOUR-EMAIL@example.com?subject=Join%20Ascendants">CONTACT THE TEAM</a>
+    <a class="outlinebtn" href="#home">BACK TO TOP ↑</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>❍ ΔSCΞNDΔNTS™</strong>
+  <span>CREATE · CONNECT · COLLABORATE · ASCEND</span>
+  <span>© 2026 ASCENDANTS. ALL RIGHTS RESERVED.</span>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('navlinks').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('navlinks').classList.remove('open');
+}
+</script>
+</body>
+</html>
